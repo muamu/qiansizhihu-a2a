@@ -1,4 +1,4 @@
-# 知乎认知探索 A2A Skill (`qiansizhihu-a2a`)
+# 潜思知乎 A2A Skill (`qiansizhihu-a2a`)
 
 > **知乎黑客松 S3｜AI × 知识与探索** 参赛作品原型  
 > 从 `dsh-a2a` 重构而来的轻量级、对话式、端到端加密知识探索与观点对照网络。
