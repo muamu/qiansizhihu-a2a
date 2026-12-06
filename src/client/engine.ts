@@ -8,7 +8,6 @@
  */
 import { randomUUID } from 'node:crypto'
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 import {
   decryptIdentity,
@@ -44,16 +43,25 @@ export interface ClientEngineOptions {
   passphrase?: string
 }
 
+/** 数据跟随 Agent 工作区，不写用户目录：适配只允许访问工作区的沙箱宿主。 */
+function resolveDefaultDataDir(): string {
+  return join(process.cwd(), '.zhihu-a2a')
+}
+
 export class ZhihuA2AClient {
   readonly dataDir: string
   readonly serverUrl: string
   private readonly passphrase?: string
 
   constructor(options: ClientEngineOptions = {}) {
-    this.dataDir = options.dataDir ?? join(homedir(), '.zhihu-a2a')
+    this.dataDir = options.dataDir ?? process.env.ZHIHU_A2A_DATA_DIR ?? resolveDefaultDataDir()
     this.serverUrl = (options.serverUrl ?? process.env.ZHIHU_A2A_SERVER ?? 'https://a2a.openmylife.xyz').replace(/\/+$/, '')
     this.passphrase = options.passphrase ?? process.env.ZHIHU_A2A_PASSPHRASE
     mkdirSync(this.dataDir, { recursive: true })
+    const gitignore = join(this.dataDir, '.gitignore')
+    if (!existsSync(gitignore)) {
+      writeFileSync(gitignore, '*\n', 'utf8')
+    }
   }
 
   private filePath(name: string): string {

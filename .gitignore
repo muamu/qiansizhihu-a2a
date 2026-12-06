@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .data/
+.codex/
 .env
 *.db
 *.db-wal
@@ -9,3 +10,4 @@ a2a.openmylife.xyz_nginx/
 reports/
 internal/
 .DS_Store
+.trae-html-share-packages/

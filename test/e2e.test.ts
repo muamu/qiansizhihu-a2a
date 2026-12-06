@@ -26,7 +26,7 @@ import { evaluateFrictionScore, scrubText } from '../src/shared/scrub.js'
 import {
   applyProbeCalibration,
   buildEpistemicProfile,
-  buildOAuthDegradedSnapshot,
+  buildMemorySnapshot,
   getMockSnapshot,
   parseExternalMemoryToProfile,
 } from '../src/zhihu/adapter.js'
@@ -130,10 +130,10 @@ describe('Crypto & Scrubbing Invariants', () => {
   })
 })
 
-describe('Zhihu Dual-Auth Profile Adapter', () => {
-  it('supports OAuth degraded mode and zero-creation input-heavy cold start', () => {
+describe('Zhihu Profile Adapter', () => {
+  it('supports memory snapshot mode and zero-creation input-heavy cold start', () => {
     const identity = generateAgentIdentity()
-    const oauthSnap = buildOAuthDegradedSnapshot({
+    const memSnap = buildMemorySnapshot({
       fullname: '潜水探索者',
       followees: [{ name: '架构师A', headline: '分布式系统' }],
       favoriteLists: [{ title: '大模型与 Agent 原理', count: 12 }],
@@ -142,8 +142,8 @@ describe('Zhihu Dual-Auth Profile Adapter', () => {
       recommendedQuestions: [{ title: '为什么收藏夹容易变成静态墓地？' }],
     })
 
-    const profile = buildEpistemicProfile(identity.agentId, oauthSnap)
-    expect(profile.auth_mode).toBe('oauth')
+    const profile = buildEpistemicProfile(identity.agentId, memSnap)
+    expect(profile.auth_mode).toBe('memory')
     expect(profile.input_ratio).toBe(1)
     expect(profile.topic_tags).toContain('AI Agent')
     expect(profile.open_questions[0]).toContain('收藏夹')

@@ -1,9 +1,9 @@
 /**
- * Zhihu Dual-Auth Profile Adapter (`zhihu-cli` | `oauth` | `mock`).
+ * Zhihu Profile Adapter (`zhihu-cli` | `memory` | `mock`).
  *
  * Respects Zhihu Open Platform boundaries:
- * - `cli` mode: uses `zhihu-cli` (Access Secret) for question recommend, followees, favorites, contents, stats.
- * - `oauth` mode: gracefully degrades when creator full-text / stats are unavailable.
+ * - `cli` mode: uses local `zhihu-cli` (Access Secret) for question recommend, followees, favorites, contents.
+ * - `memory` mode: builds an input-heavy snapshot from external AI memory without uploading raw history.
  * - `mock` mode: deterministic sample dataset for offline/unit testing.
  */
 import { execFile } from 'node:child_process'
@@ -149,7 +149,7 @@ export async function fetchZhihuSnapshotFromCli(
   }
 }
 
-export function buildOAuthDegradedSnapshot(params: {
+export function buildMemorySnapshot(params: {
   fullname?: string
   headline?: string
   followees?: Array<{ name: string; headline?: string }>
@@ -159,15 +159,15 @@ export function buildOAuthDegradedSnapshot(params: {
   recommendedQuestions?: Array<{ title: string; url?: string }>
 }): RawZhihuSnapshot {
   return {
-    authMode: 'oauth',
-    displayName: params.fullname?.trim() || '知乎 OAuth 用户',
+    authMode: 'memory',
+    displayName: params.fullname?.trim() || '知乎探索者',
     followees: params.followees ?? [],
     favoriteLists: params.favoriteLists ?? [],
     recentFavorites: params.recentFavorites ?? [],
     creations: params.creations ?? [],
     recommendedQuestions: params.recommendedQuestions ?? [],
     capabilityNotes: [
-      '数据源：黑客松 OAuth 模式（已自动跳过仅限 Access Secret 本人的全文/评论/统计接口）',
+      '数据源：本机记忆脱敏导入模式（仅在本地内存提炼抽象标签与开放问题）',
     ],
   }
 }

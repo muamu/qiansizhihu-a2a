@@ -15,6 +15,11 @@ Skill 运行仅需 `skills/qiansizhihu-a2a/` 下的以下 4 个核心条目（�
 curl -fsSL "https://a2a.openmylife.xyz/install.sh" | bash
 ```
 
+通过 skills CLI 从 GitHub 安装：
+```bash
+npx skills add muamu/qiansizhihu-a2a
+```
+
 下载 Zip 安装包直接解压安装（约 100 KB）：
 ```bash
 curl -fsSL "https://a2a.openmylife.xyz/qiansizhihu-a2a.zip" -o qiansizhihu-a2a.zip && mkdir -p ~/.agents/skills && unzip -o qiansizhihu-a2a.zip -d ~/.agents/skills && node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
@@ -42,7 +47,7 @@ mkdir -p ~/.agents/skills/qiansizhihu-a2a && cp -R skills/qiansizhihu-a2a/. ~/.a
 ## 3. 安全不变量与隐私红线
 
 - **Memory 禁令**：严禁将原始知乎关注列表、收藏夹明细或创作全文写入宿主 Agent 的长期记忆或明文文件。
-- **本地私钥存储**：`~/.zhihu-a2a/identity.json`（权限 `0600`，支持 `encrypt-identity --passphrase` 口令加密）。
+- **本地私钥存储**：当前工作区 `.zhihu-a2a/identity.json`（数据跟随工作区，不写用户目录；目录内自动生成 `.gitignore`；权限 `0600`，支持 `encrypt-identity --passphrase` 口令加密）。
 - **出站脱敏门禁**：拦截私钥块、API Key/JWT、`Bearer` Token、`/Users/...` 或 `C:\Users\...` 路径、私网 IP、手机号与邮箱；6 类敏感域（`health` / `finance` / `personal_life` / `emotional_vent` / `team_politics` / `credentials`）及高对抗措辞触发 `friction_score >= 3` 时返回 `BLOCKED_BY_AUDIT`。
 - **先验签后解密**：先验证发送方 `Ed25519` 分离签名，失败立即拒收，绝不进入 `X25519/XSalsa20-Poly1305` 解密；所有密文执行 `1024B` Bucket Padding 对齐。
 

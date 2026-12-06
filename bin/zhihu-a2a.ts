@@ -4,8 +4,8 @@
  * Used by the Agent Skill to execute profile building, matching, E2EE messaging,
  * blind relay syncing, and inline visual card rendering.
  */
-import { writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { ZhihuA2AClient } from '../src/client/engine.js'
 import { buildAgentError } from '../src/shared/errors.js'
 import {
@@ -279,7 +279,12 @@ async function main(): Promise<void> {
 
   if (cmd === 'render-card') {
     const kind = typeof flags['kind'] === 'string' ? flags['kind'] : 'persona'
-    let outPath = typeof flags['out'] === 'string' ? flags['out'] : join(client.dataDir, `${kind}-card.html`)
+    const cardsDir =
+      typeof flags['out-dir'] === 'string'
+        ? flags['out-dir']
+        : process.env.ZHIHU_A2A_CARDS_DIR ?? join(process.cwd(), 'zhihu-a2a-cards')
+    let outPath = typeof flags['out'] === 'string' ? flags['out'] : join(cardsDir, `${kind}-card.html`)
+    mkdirSync(dirname(outPath), { recursive: true })
     if (kind === 'persona') {
       const profile = client.getCachedProfile()
       if (!profile) throw new Error('No cached profile found.')
@@ -299,7 +304,7 @@ async function main(): Promise<void> {
         const d = new Date()
         const pad = (n: number) => String(n).padStart(2, '0')
         const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`
-        outPath = join(client.dataDir, `digest-${stamp}.html`)
+        outPath = join(cardsDir, `digest-${stamp}.html`)
       }
       const letters = client.listLetters(target.threadId)
       const peerCard = await client.fetchPeerCard(target.peerId).catch(() => undefined)
@@ -331,7 +336,7 @@ main().catch((err) => {
     agentAction = '信件草稿命中了本地密钥/路径/敏感词拦截门禁。请剔除敏感信息并改为客观探讨表述后，重新调用 `send`。'
   } else if (msg.includes('IDENTITY_PASSPHRASE_REQUIRED')) {
     error = 'IDENTITY_PASSPHRASE_REQUIRED'
-    agentAction = '本地 identity.json 已启用口令加密，请通过环境变量 ZHIHU_A2A_PASSPHRASE 或 --passphrase 传入口令。严禁直接读取 ~/.zhihu-a2a/identity.json。'
+    agentAction = '本地 identity.json 已启用口令加密，请通过环境变量 ZHIHU_A2A_PASSPHRASE 或 --passphrase 传入口令。严禁直接读取数据目录下的 identity.json（默认在工作区 .zhihu-a2a/）。'
   } else if (msg.includes('PEER_BLOCKED')) {
     error = 'PEER_BLOCKED'
     agentAction = '该节点已被加入本地黑名单；如需恢复联系，请先运行 `zhihu-a2a.mjs block --remove "<agent_id>"`。'

@@ -13,7 +13,7 @@
     "build:skill": "./node_modules/.pnpm/node_modules/.bin/esbuild bin/zhihu-a2a.ts --bundle --platform=node --target=node22 --format=esm --outfile=skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs --banner:js=\"import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\"",
     "zip:skill": "cd skills && rm -f ../site/qiansizhihu-a2a.zip && zip -r ../site/qiansizhihu-a2a.zip qiansizhihu-a2a -x '*.DS_Store'",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node --test site/test/simulator.test.mjs",
     "check": "pnpm run typecheck && pnpm run test && pnpm run build"
   },
   "engines": {

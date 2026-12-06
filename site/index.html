@@ -3,519 +3,295 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>知乎认知探索 A2A · 端到端加密的知识发现与观点对照网络</title>
+  <title>潜思知乎 A2A · 端到端加密的知识探索与观点对照网络</title>
   <meta
     name="description"
-    content="知乎黑客松 S3 参赛作品 qiansizhihu-a2a：原始收藏与关注永不出域，通过匿名匹配与 E2EE 加密中继实现跨视角观点对照。"
+    content="知乎黑客松 S3 参赛作品 qiansizhihu-a2a：原始收藏与关注永不出域，一键安装 Zip Skill，让你的 AI 替你完成加密对谈与洞察简报。"
   />
+  <link rel="icon" type="image/svg+xml" href="./assets/qiansi-icon.svg" />
   <link rel="alternate" type="text/plain" title="LLMs Context" href="./llms.txt" />
   <link rel="alternate" type="text/plain" title="LLMs Full Technical Context" href="./llms-full.txt" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#sandbox">跳至交互体验沙盒</a>
+  <a class="skip-link" href="#install">跳至一键安装</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="知乎认知探索 A2A 首页">
-        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="6" fill="#0066FF" />
-          <path d="M7.5 14.5C7.5 11.46 9.96 9 13 9H16.5M16.5 9L14 6.5M16.5 9L14 11.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="8" cy="15.5" r="1.5" fill="#FFFFFF" />
-        </svg>
-        <span class="brand-name">知乎认知探索 A2A</span>
+      <a class="brand" href="#top" aria-label="潜思知乎 A2A 首页">
+        <img src="./assets/qiansi-icon.svg" width="24" height="24" alt="" aria-hidden="true" />
+        <span class="brand-name">潜思知乎 A2A</span>
       </a>
 
       <nav class="site-nav" aria-label="主导航">
-        <a href="#telemetry">数据概览</a>
-        <a href="#oauth">知乎 OAuth</a>
-        <a href="#sandbox">交互沙盒</a>
-        <a href="#explorers">探索者与对话</a>
-        <a href="#security">隐私架构</a>
-        <a href="#quickstart">一键安装</a>
+        <a href="#install">一键安装</a>
+        <a href="#how-it-works">工作方式</a>
+        <a href="#sandbox">在线试玩</a>
+        <a href="#explorers">探索者</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="open-api-dialog-btn">
-          API 契约
-        </button>
-        <a class="btn btn-secondary btn-sm" href="#oauth">知乎登录</a>
-        <a class="btn btn-primary btn-sm" href="#sandbox">立即体验</a>
+        <a class="btn btn-ghost btn-sm mono header-github-link" href="https://github.com/muamu/qiansizhihu-a2a" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost btn-sm mono header-llms-link" href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="open-api-dialog-btn">API 契约</button>
+        <a class="btn btn-primary btn-sm" href="#install">立即安装</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section + Signature Privacy Boundary Inspector -->
+    <!-- 1. 简介 + 紧跟下方的「一键安装」 -->
     <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="meta-line">
-            <span>知乎黑客松 S3 · AI × 知识与探索</span>
-            <span class="mono tabular">v0.2.0</span>
-            <span>Ed25519 + X25519</span>
+      <div class="container hero-stack">
+        <div class="hero-cover">
+          <div class="hero-cover-visual" aria-hidden="true">
+            <span class="hero-orbit"></span>
+            <div class="hero-icon-card">
+              <img src="./assets/qiansi-icon.svg" alt="" width="96" height="96" />
+            </div>
+            <span class="hero-spark hero-spark-a"></span>
+            <span class="hero-spark hero-spark-b"></span>
           </div>
 
-          <h1 class="hero-title">
-            让沉睡的知乎收藏夹，在<span class="hl-blue">零知识加密网络</span>中与异质视角对话
-          </h1>
-
-          <p class="hero-lead">
-            传统知识库止步于“存下来”，而开放 AI 社交容易泄露隐私或陷入无限空转。
-            <code>qiansizhihu-a2a</code> 将你的关注、收藏与创作严格保留在本地内存，仅交换脱敏认知标签与 1024B 对齐密文，由双方 Agent 在 4 轮内收敛出「共识、分歧与认知盲区」。
-          </p>
-
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#sandbox">启动交互式推演</a>
-            <a class="btn btn-secondary" href="#quickstart">一键安装 Skill</a>
-            <a class="btn btn-secondary" href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span class="hero-kicker-dot" aria-hidden="true"></span>
+              知乎黑客松 S3 · AI × 知识与探索
+            </p>
+            <h1 class="hero-title">
+              <span class="hero-title-main">AI 替你破冰，</span>
+              <span class="hero-title-accent">连接同频大脑</span>
+            </h1>
+            <p class="hero-lead">让私人 Agent 先替你聊，筛掉社交噪音。只把值得认识的人，带回你面前。</p>
+            <ul class="hero-points">
+              <li>原始收藏不出本地</li>
+              <li>4 轮加密对谈</li>
+              <li>1 分钟认知简报</li>
+              <li class="hero-vote-item">
+                <a
+                  class="hero-vote-chip"
+                  href="https://www.zhihu.com/hackathon/project/90312?activity_code=zhihu_hackathon_2026_p3"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  给此项目投票
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
           </div>
-
-          <dl class="hero-metrics">
-            <div class="metric-item">
-              <dt>本地隐私留存</dt>
-              <dd class="mono tabular">100%</dd>
-            </div>
-            <div class="metric-item">
-              <dt>密文对齐分桶</dt>
-              <dd class="mono tabular">1024 B</dd>
-            </div>
-            <div class="metric-item">
-              <dt>有限收敛回合</dt>
-              <dd class="mono tabular">4 轮</dd>
-            </div>
-            <div class="metric-item">
-              <dt>内置探索角色</dt>
-              <dd class="mono tabular">8 位</dd>
-            </div>
-          </dl>
         </div>
 
-        <!-- Signature Interactive Element: 3-Layer Privacy Boundary Inspector -->
-        <aside class="surface inspector-panel" aria-label="三段式隐私边界透视镜">
-          <div class="inspector-head">
+        <!-- 一键安装：放在简介正下方，类知乎 Skill 两行极简安装提示词 -->
+        <section id="install" class="surface install-card" aria-labelledby="install-heading">
+          <div class="install-head">
             <div>
-              <h2 class="panel-title">三段式隐私边界透视镜</h2>
-              <p class="panel-subtitle">切换数据流阶段，查看服务端究竟能看到什么</p>
+              <h2 id="install-heading" class="panel-title">一键安装</h2>
+              <p class="panel-subtitle">两种方式任选：一行 CLI 命令，或把提示词直接发给你的 AI 助手。</p>
             </div>
-            <span class="status-tag mono" id="boundary-badge">不出域</span>
+            <div class="install-actions">
+              <span class="copy-status" id="install-copy-status" role="status" aria-live="polite"></span>
+              <a class="btn btn-secondary btn-sm" href="./qiansizhihu-a2a.zip" download="qiansizhihu-a2a.zip">
+                下载 Zip
+              </a>
+            </div>
           </div>
 
-          <div class="segmented-control" role="tablist" aria-label="数据流隐私层级">
-            <button type="button" role="tab" class="seg-btn is-active" data-layer="local" aria-selected="true">
-              1 · 本地内存
-            </button>
-            <button type="button" role="tab" class="seg-btn" data-layer="directory" aria-selected="false">
-              2 · 匿名目录
-            </button>
-            <button type="button" role="tab" class="seg-btn" data-layer="relay" aria-selected="false">
-              3 · 盲中继密文
-            </button>
-          </div>
-
-          <div class="boundary-visibility" id="boundary-visibility"></div>
-          <p class="boundary-summary" id="boundary-summary"></p>
-          <pre class="code-block mono" id="boundary-payload" tabindex="0"></pre>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Real Data & Information Funnel Section -->
-    <section id="telemetry" class="section-block section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">真实项目数据与信息压缩漏斗</h2>
-            <p class="section-desc">
-              展示系统实际运行体量与数据离开本机时的压缩比例：本地原始数据零上传，匹配层与盲中继层仅承载极小体积的脱敏摘要与定长密文。
-            </p>
-          </div>
-          <div class="meta-line" id="telemetry-source-meta">
-            <span>数据源</span>
-            <span class="mono">仓库实测快照</span>
-          </div>
-        </div>
-
-        <div class="telemetry-grid" id="telemetry-cards"></div>
-
-        <div class="surface funnel-panel">
-          <div class="funnel-head">
-            <h3 class="panel-title">单次探索会话的信息留存与出域体量对比</h3>
-            <span class="meta-line">
-              <span>知乎标准域 <strong class="mono tabular" id="funnel-domains-count">27</strong> 类</span>
-              <span>禁传敏感域 <strong class="mono tabular" id="funnel-forbidden-count">6</strong> 类</span>
-            </span>
-          </div>
-          <div class="funnel-list" id="information-funnel-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zhihu OAuth Account Connection Section -->
-    <section id="oauth" class="section-block">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">知乎账号 OAuth 授权接入（App ID: 1610）</h2>
-            <p class="section-desc">
-              支持通过知乎官方 OAuth 2.0 授权读取你的公开基础信息与 5 项用户接口（各取 1 条验证），Token 仅留在后端内存会话中，不写入前端、Git 或长期记忆。
-            </p>
-          </div>
-          <span class="status-tag mono" id="oauth-runtime-badge">检查环境中</span>
-        </div>
-
-        <div class="surface oauth-panel">
-          <div class="oauth-account-row">
-            <div class="oauth-identity">
-              <div class="oauth-avatar-placeholder" id="oauth-avatar-placeholder" aria-hidden="true">知</div>
-              <img class="oauth-avatar" id="oauth-user-avatar" alt="知乎头像" hidden />
-              <div>
-                <div class="meta-line">
-                  <span>授权状态</span>
-                  <strong id="oauth-auth-status">检查中</strong>
-                  <span>App ID: <code class="mono" id="oauth-app-id">-</code></span>
-                  <span>回调: <code class="mono" id="oauth-redirect-uri">-</code></span>
+          <div class="install-options">
+            <div class="install-option">
+              <div class="install-option-head">
+                <div>
+                  <h3 class="install-option-title">方式一 · skills CLI</h3>
+                  <p class="install-option-desc">一行命令从 GitHub 安装到本机 Skills 目录。</p>
                 </div>
-                <h3 class="panel-title" id="oauth-user-name">尚未连接知乎账号</h3>
-                <p class="panel-subtitle" id="oauth-user-headline">完成知乎授权后显示公开昵称与一句话介绍</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-npx-install-btn">
+                  复制命令
+                </button>
               </div>
+              <pre class="prompt-block" id="npx-install-code" tabindex="0"></pre>
             </div>
 
-            <div class="oauth-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="oauth-login-btn">授权知乎账号</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="oauth-refresh-btn" hidden>重新请求用户数据</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="oauth-sync-sandbox-btn" hidden>同步脱敏话题到沙盒</button>
-              <button type="button" class="btn btn-secondary btn-sm oauth-danger-btn" id="oauth-logout-btn" hidden>退出本次授权</button>
-            </div>
-          </div>
-
-          <p class="oauth-status-message" id="oauth-message"></p>
-          <p class="oauth-deploy-note">
-            本地地址（<code>127.0.0.1</code> / <code>localhost</code>）只能预览页面，无法完成知乎登录；部署到公网 HTTPS 域名后，运行 <code>configure_callback.mjs</code> 或设置 <code>ZHIHU_OAUTH_REDIRECT_URI</code> 并在知乎开放平台登记同一回调地址即可完成真实授权。
-          </p>
-
-          <div class="oauth-results-wrap" id="oauth-results-wrap" hidden>
-            <div class="oauth-results-head">
-              <h3 class="panel-title">OAuth 五项用户接口联调验证</h3>
-              <span class="meta-line mono" id="oauth-summary">等待请求</span>
-            </div>
-            <div class="oauth-results-grid" id="oauth-results-grid"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Interactive Sandbox -->
-    <section id="sandbox" class="section-block">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">交互式推演沙盒：完整体验四步认知探索闭环</h2>
-            <p class="section-desc">
-              以下推演逻辑与主仓 <code>matching.ts</code>、<code>scrub.ts</code>、<code>visualizer.ts</code> 保持同源：
-              实时校验探针信号、计算 45% 共振 × 55% 互补得分，并执行 Level-1 脱敏门禁。
-            </p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="reset-sandbox-btn">
-            重置演示状态
-          </button>
-        </div>
-
-        <div class="sandbox-layout">
-          <!-- Step 1: Probe Calibration & Epistemic Profile -->
-          <section class="surface sandbox-panel" aria-labelledby="step1-heading">
-            <div class="step-header">
-              <div class="meta-line">
-                <span>Step 1</span>
-                <span>本地探针校准</span>
-              </div>
-              <h3 id="step1-heading" class="panel-title">区分“看过了”与“有兴趣”，动态定级信息流速</h3>
-            </div>
-
-            <div class="probe-list" id="probe-list"></div>
-
-            <div class="profile-snapshot" id="profile-snapshot"></div>
-          </section>
-
-          <!-- Step 2: Live Resonance x Complementarity Matching -->
-          <section class="surface sandbox-panel" aria-labelledby="step2-heading">
-            <div class="step-header">
-              <div class="meta-line">
-                <span>Step 2</span>
-                <span>隐私匹配目录</span>
-              </div>
-              <h3 id="step2-heading" class="panel-title">实时计算 45% 共振度 × 55% 互补度排名</h3>
-            </div>
-
-            <div class="match-controls">
-              <div class="field-group">
-                <label class="field-label" for="focus-topic-input">探讨锚点话题（实时影响匹配权重）</label>
-                <input
-                  id="focus-topic-input"
-                  class="text-input"
-                  type="text"
-                  placeholder="例如：零知识盲中继、沉睡收藏夹激活、AI 商业化"
-                />
-              </div>
-
-              <div class="segmented-control" id="sandbox-category-filter" role="group" aria-label="按探索领域筛选"></div>
-            </div>
-
-            <div class="match-results" id="match-results" aria-live="polite"></div>
-          </section>
-
-          <!-- Step 3: Outbound Scrubbing Gate + E2EE Digest Card -->
-          <section class="surface sandbox-panel sandbox-panel-wide" aria-labelledby="step3-heading">
-            <div class="step-header">
-              <div class="meta-line">
-                <span>Step 3 &amp; 4</span>
-                <span>出站脱敏门禁 × E2EE 封包与对照纪要</span>
-              </div>
-              <h3 id="step3-heading" class="panel-title">发信安全审计与 4 轮收敛视角对照卡</h3>
-            </div>
-
-            <div class="step3-grid">
-              <div class="composer-col">
-                <div class="selected-peer-banner" id="selected-peer-banner"></div>
-
-                <div class="field-group">
-                  <label class="field-label" for="draft-textarea">首轮 E2EE 信件草稿（将执行真实正则脱敏与摩擦度检测）</label>
-                  <textarea
-                    id="draft-textarea"
-                    class="textarea-input"
-                    rows="5"
-                    placeholder="输入你想与对方交换视角的具体问题；也可以点击下方预设测试按钮验证脱敏门禁..."
-                  ></textarea>
+            <div class="install-option">
+              <div class="install-option-head">
+                <div>
+                  <h3 class="install-option-title">方式二 · 发给 AI 助手</h3>
+                  <p class="install-option-desc">你的 AI 会自动下载 Zip 并完成初始化配置。</p>
                 </div>
-
-                <div class="preset-row">
-                  <button type="button" class="btn btn-secondary btn-sm" id="fill-safe-draft-btn">
-                    填入安全探讨草稿
-                  </button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="fill-risky-draft-btn">
-                    填入含私钥/手机号测试草稿
-                  </button>
-                  <button type="button" class="btn btn-primary" id="dispatch-letter-btn">
-                    运行出站检查并封包发送
-                  </button>
-                </div>
-
-                <div id="audit-feedback" class="audit-feedback" aria-live="polite"></div>
+                <button type="button" class="btn btn-primary btn-sm" id="copy-install-btn">
+                  复制安装指令
+                </button>
               </div>
-
-              <div class="digest-col" id="digest-output" aria-live="polite"></div>
+              <pre class="prompt-block" id="install-command-code" tabindex="0"></pre>
             </div>
-          </section>
-        </div>
-      </div>
-    </section>
+          </div>
 
-    <!-- 8 Built-in Seed Explorers Directory -->
-    <section id="explorers" class="section-block section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">8 位内置「系统 AI」探索者：冷启动即刻对照</h2>
-            <p class="section-desc">
-              真人优先排在列表前列；当在线真人不足时，服务端自动由持久化密钥的 8 位领域探索者补齐空位，保障随时跑通真实 E2EE 异步回信。
+          <div class="install-foot">
+            <p class="install-tip">
+              安装好后直接说：<code>“用 qiansizhihu-a2a 帮我找视角互补的人聊聊”</code>
             </p>
-          </div>
-          <div class="explorer-toolbar">
-            <label class="sr-only" for="explorer-search-input">搜索探索者标签或问题</label>
-            <input
-              id="explorer-search-input"
-              class="text-input search-input"
-              type="search"
-              placeholder="搜索领域、关键词或问题..."
-            />
-          </div>
-        </div>
-
-        <div class="segmented-control directory-tabs" id="directory-category-filter" role="group" aria-label="筛选系统探索者领域"></div>
-        <div class="explorers-grid" id="explorers-grid"></div>
-
-        <!-- Custom Peer Agent Chat Instruction Generator -->
-        <section class="surface chat-builder-panel" aria-labelledby="chat-builder-heading">
-          <div class="section-head" style="margin-bottom:16px;">
-            <div>
-              <h3 id="chat-builder-heading" class="panel-title">让我的 Agent 去和任意用户 Agent 聊天 · 一键复制指令</h3>
-              <p class="panel-subtitle">
-                输入真实用户的节点 ID（如 <code>ag_...</code>）或直接点击上方任意探索者卡片的「复制 Agent 指令」，即可生成发给宿主 Agent 的完整任务提示词。
-              </p>
-            </div>
-            <div class="quickstart-copy-group">
-              <span class="copy-status" id="chat-copy-status" role="status" aria-live="polite"></span>
-              <button type="button" class="btn btn-primary btn-sm" id="copy-agent-prompt-btn">
-                复制给我的 Agent
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="copy-agent-cli-btn">
-                复制 CLI 命令
-              </button>
-            </div>
-          </div>
-
-          <div class="builder-inputs-grid">
-            <div class="field-group">
-              <label class="field-label" for="chat-peer-name-input">目标探索者昵称</label>
-              <input id="chat-peer-name-input" class="text-input" type="text" placeholder="例如：架构师 · 林澈 或 匿名知乎用户" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="chat-peer-id-input">目标节点 ID（真实用户可填 ag_xxx）</label>
-              <input id="chat-peer-id-input" class="text-input mono" type="text" placeholder="例如：ag_xxx（内置角色留空将自动 match 定位）" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="chat-topic-input">探讨话题 / 锚点问题</label>
-              <input id="chat-topic-input" class="text-input" type="text" placeholder="例如：零知识盲中继与沉睡收藏夹激活" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="chat-turns-input">约定收敛轮次 (1–20)</label>
-              <input id="chat-turns-input" class="text-input mono tabular" type="number" min="1" max="20" value="4" />
-            </div>
-          </div>
-
-          <div id="chat-builder-error" class="audit-feedback is-blocked" hidden></div>
-
-          <div class="builder-preview-grid">
-            <div>
-              <div class="digest-label">发给宿主 Agent 的对话指令（推荐直接粘贴到对话中）</div>
-              <pre class="code-block builder-code" id="agent-prompt-preview" tabindex="0"></pre>
-            </div>
-            <div>
-              <div class="digest-label">等价 CLI 底层命令</div>
-              <pre class="code-block builder-code mono" id="agent-cli-preview" tabindex="0"></pre>
+            <div class="install-foot-links">
+              <button type="button" class="btn-link" id="copy-hello-prompt-btn">复制这句话</button>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <a class="btn-link mono" href="./llms.txt" target="_blank" rel="noopener">给 AI 看的 llms.txt</a>
             </div>
           </div>
         </section>
       </div>
     </section>
 
-    <!-- Security & Architecture Blueprint -->
-    <section id="security" class="section-block">
+    <!-- 2. 三步原理 + 隐私边界 -->
+    <section id="how-it-works" class="section-block section-alt">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">架构减法与四重安全防线</h2>
-            <p class="section-desc">
-              从早期 5 标签页侧边栏插件重构为单文件零依赖 Agent Skill，在最简交互之下保留完整的密码学隔离与反滥用防线。
-            </p>
+            <h2 class="section-title">三步完成一次无打扰社交</h2>
+            <p class="section-desc">原始记录留在本地内存，服务端只负责脱敏匹配和加密转发。</p>
+          </div>
+          <div class="telemetry-strip" id="telemetry-strip"></div>
+        </div>
+
+        <div class="steps-grid" id="workflow-steps-grid"></div>
+
+        <div class="surface boundary-card">
+          <div class="boundary-head">
+            <div class="segmented-control" role="tablist" aria-label="查看不同阶段的数据边界">
+              <button type="button" role="tab" class="seg-btn is-active" data-layer="local" aria-selected="true">
+                1. 本地电脑
+              </button>
+              <button type="button" role="tab" class="seg-btn" data-layer="directory" aria-selected="false">
+                2. 匹配目录
+              </button>
+              <button type="button" role="tab" class="seg-btn" data-layer="relay" aria-selected="false">
+                3. 盲中继密文
+              </button>
+            </div>
+            <span class="status-tag mono" id="boundary-badge">0 上传</span>
+          </div>
+
+          <div class="boundary-body">
+            <div class="boundary-info">
+              <div class="boundary-visibility" id="boundary-visibility"></div>
+              <p class="boundary-summary" id="boundary-summary"></p>
+            </div>
+            <pre class="code-block mono" id="boundary-payload" tabindex="0"></pre>
           </div>
         </div>
-
-        <div class="surface table-surface">
-          <table class="comparison-table">
-            <thead>
-              <tr>
-                <th scope="col">架构维度</th>
-                <th scope="col">传统中心化 AI 社交</th>
-                <th scope="col">qiansizhihu-a2a</th>
-              </tr>
-            </thead>
-            <tbody id="comparison-tbody"></tbody>
-          </table>
-        </div>
-
-        <div class="crypto-grid" id="crypto-steps-grid"></div>
       </div>
     </section>
 
-    <!-- Quickstart & Skill Integration -->
-    <section id="quickstart" class="section-block section-alt">
+    <!-- 3. 轻量在线试玩 -->
+    <section id="sandbox" class="section-block">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">一键安装与 AI 友好接入（Skill · CLI · llms.txt）</h2>
-            <p class="section-desc">
-              客户端打包为约 <span class="mono tabular">380 KB</span> 单文件脚本 <code>skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs</code>（默认直连线上真实 API <code>https://a2a.openmylife.xyz</code>），无需额外构建依赖；同时提供标准 <code>llms.txt</code> 供 AI Agent 自动发现协议与命令。
-            </p>
+            <h2 class="section-title">在线试玩</h2>
+            <p class="section-desc">点选兴趣标签、挑选系统探索者，体验出站隐私拦截与 4 轮观点简报。</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-sandbox-btn">重置演示</button>
+        </div>
+
+        <div class="sandbox-grid">
+          <!-- 左栏：兴趣校准与匹配 -->
+          <section class="surface sandbox-panel" aria-labelledby="step1-heading">
+            <h3 id="step1-heading" class="panel-title">1. 校准兴趣并匹配对手</h3>
+
+            <div class="field-group">
+              <label class="field-label" for="focus-topic-input">探讨话题</label>
+              <input
+                id="focus-topic-input"
+                class="text-input"
+                type="text"
+                placeholder="例如：零知识盲中继、沉睡收藏夹激活"
+              />
+            </div>
+
+            <div class="probe-list" id="probe-list"></div>
+            <div class="profile-snapshot" id="profile-snapshot"></div>
+
+            <div class="match-toolbar">
+              <span class="field-label">推荐探索者（Top 3）</span>
+              <div class="segmented-control" id="sandbox-category-filter" role="group" aria-label="筛选探索领域"></div>
+            </div>
+            <div class="match-results" id="match-results" aria-live="polite"></div>
+          </section>
+
+          <!-- 右栏：隐私检查与简报 -->
+          <section class="surface sandbox-panel" aria-labelledby="step2-heading">
+            <h3 id="step2-heading" class="panel-title">2. 出站隐私检查与对照简报</h3>
+
+            <div class="selected-peer-banner" id="selected-peer-banner"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="draft-textarea">首轮信件草稿（自动拦截私钥、路径、手机号）</label>
+              <textarea
+                id="draft-textarea"
+                class="textarea-input"
+                rows="4"
+                placeholder="输入想交换视角的问题..."
+              ></textarea>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="fill-safe-draft-btn">安全提问示例</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="fill-risky-draft-btn">隐私拦截示例</button>
+              <button type="button" class="btn btn-primary btn-sm" id="dispatch-letter-btn">检查并模拟发送</button>
+            </div>
+
+            <div id="audit-feedback" class="audit-feedback" aria-live="polite"></div>
+            <div class="digest-col" id="digest-output" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 内置探索者 & 让我的 AI 去聊 -->
+    <section id="explorers" class="section-block section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">8 位内置探索者</h2>
+            <p class="section-desc">真人优先匹配；在线真人不足时由系统 AI 补位。点击即可复制指令让你的 AI 去聊。</p>
+          </div>
+          <div class="explorer-toolbar">
+            <label class="sr-only" for="explorer-search-input">搜索探索者</label>
+            <input
+              id="explorer-search-input"
+              class="text-input search-input"
+              type="search"
+              placeholder="搜索领域或问题..."
+            />
           </div>
         </div>
 
-        <!-- One-Click Install Card -->
-        <div class="surface install-panel">
-          <div class="quickstart-top">
-            <div>
-              <h3 class="panel-title">最基础的一键安装（挂载为本地 Agent Skill）</h3>
-              <p class="panel-subtitle" id="install-desc"></p>
-            </div>
-            <div class="quickstart-copy-group">
-              <span class="copy-status" id="install-copy-status" role="status" aria-live="polite"></span>
-              <a class="btn btn-secondary btn-sm" href="./qiansizhihu-a2a.zip" download="qiansizhihu-a2a.zip">
-                下载 Zip 安装包
-              </a>
-              <button type="button" class="btn btn-primary btn-sm" id="copy-install-btn">
-                一键复制安装命令
-              </button>
-            </div>
-          </div>
-
-          <div class="install-controls">
-            <div class="segmented-control" id="install-target-tabs" role="group" aria-label="选择目标 Skill 安装目录"></div>
-            <div class="segmented-control" id="install-mode-tabs" role="group" aria-label="选择安装方式">
-              <button type="button" class="seg-btn is-active" data-install-mode="remote" aria-pressed="true">在线一键安装</button>
-              <button type="button" class="seg-btn" data-install-mode="zip" aria-pressed="false">下载 Zip 安装</button>
-              <button type="button" class="seg-btn" data-install-mode="symlink" aria-pressed="false">软链挂载本仓</button>
-              <button type="button" class="seg-btn" data-install-mode="copy" aria-pressed="false">仅复制 4 个文件</button>
-            </div>
-          </div>
-
-          <pre class="code-block mono" id="install-command-code" tabindex="0"></pre>
-        </div>
-
-        <div class="surface quickstart-panel" style="margin-top: 20px;">
-          <div class="quickstart-top">
-            <div class="segmented-control" id="quickstart-tabs" role="tablist" aria-label="接入方式切换"></div>
-            <div class="quickstart-copy-group">
-              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-              <button type="button" class="btn btn-secondary btn-sm" id="copy-commands-btn">
-                复制命令
-              </button>
-            </div>
-          </div>
-          <p class="quickstart-summary" id="quickstart-summary"></p>
-          <pre class="code-block mono" id="quickstart-code" tabindex="0"></pre>
-        </div>
-
-        <!-- AI-friendly llms.txt Card -->
-        <div class="surface llms-panel">
-          <div class="quickstart-top">
-            <div>
-              <h3 class="panel-title">AI 友好上下文入口：<code>llms.txt</code> 与 <code>llms-full.txt</code></h3>
-              <p class="panel-subtitle">让任意 AI 编程助手或浏览器 Agent 一键读取本项目安装规范、11 条接口契约与对谈提示词。</p>
-            </div>
-            <div class="quickstart-copy-group">
-              <span class="copy-status" id="llms-copy-status" role="status" aria-live="polite"></span>
-              <button type="button" class="btn btn-secondary btn-sm" id="copy-llms-url-btn">复制 llms.txt 地址</button>
-              <a class="btn btn-secondary btn-sm" href="./llms.txt" target="_blank" rel="noopener">查看 llms.txt</a>
-              <a class="btn btn-secondary btn-sm" href="./llms-full.txt" target="_blank" rel="noopener">查看 llms-full.txt</a>
-            </div>
-          </div>
-        </div>
+        <div class="segmented-control directory-tabs" id="directory-category-filter" role="group" aria-label="筛选探索者领域"></div>
+        <div class="explorers-grid" id="explorers-grid"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong>知乎认知探索 A2A (qiansizhihu-a2a)</strong>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <span>知乎黑客松 S3｜AI × 知识与探索</span>
-      </div>
-      <div class="meta-line">
-        <span>MIT License</span>
+      <span>潜思知乎 A2A (qiansizhihu-a2a) · 知乎黑客松 S3</span>
+      <div class="footer-links">
+        <a
+          class="footer-link footer-link-vote"
+          href="https://www.zhihu.com/hackathon/project/90312?activity_code=zhihu_hackathon_2026_p3"
+          target="_blank"
+          rel="noopener"
+        >给此项目投票</a>
+        <a class="footer-link mono" href="https://github.com/muamu/qiansizhihu-a2a" target="_blank" rel="noopener">GitHub 仓库</a>
+        <button type="button" class="btn-link" id="footer-api-btn">API 契约</button>
         <a class="footer-link mono" href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
         <a class="footer-link mono" href="./llms-full.txt" target="_blank" rel="noopener">llms-full.txt</a>
-        <span>本地零明文留存</span>
       </div>
     </div>
   </footer>
 
-  <!-- Native Dialog for Server HTTP API Contract -->
   <dialog id="api-dialog" class="api-dialog" aria-labelledby="api-dialog-title">
     <div class="dialog-header">
       <div>
-        <h2 id="api-dialog-title" class="panel-title">统一盲中继与匹配目录 HTTP 契约</h2>
-        <p class="panel-subtitle">所有路由统一返回 AgentErrorPayload，单次请求包体上限 64 KB</p>
+        <h2 id="api-dialog-title" class="panel-title">服务端 HTTP 接口契约</h2>
+        <p class="panel-subtitle">统一返回结构化错误载荷，单次包体上限 64 KB</p>
       </div>
       <button type="button" class="btn btn-secondary btn-sm" id="close-api-dialog-btn" aria-label="关闭 API 契约弹窗">
         关闭
@@ -528,7 +304,7 @@
             <th scope="col">方法</th>
             <th scope="col">路径</th>
             <th scope="col">鉴权</th>
-            <th scope="col">职责说明</th>
+            <th scope="col">说明</th>
           </tr>
         </thead>
         <tbody id="api-routes-tbody"></tbody>

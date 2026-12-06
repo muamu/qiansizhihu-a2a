@@ -1,14 +1,13 @@
 /**
- * Zero-dependency preview & OAuth server for the qiansizhihu-a2a showcase website.
- * Serves static showcase assets (including llms.txt & llms-full.txt), exposes
- * read-only project telemetry at /api/metrics, and handles Zhihu OAuth flows.
+ * Zero-dependency preview server for the qiansizhihu-a2a showcase website.
+ * Serves static showcase assets (including llms.txt & llms-full.txt) and exposes
+ * read-only project telemetry at /api/metrics.
  */
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
-import { createOAuth } from './lib/oauth.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT_DIR = path.resolve(__dirname, '..')
@@ -39,7 +38,6 @@ function loadHackathonConfig() {
   return {
     schemaVersion: 1,
     projectName: 'qiansizhihu-a2a',
-    oauth: { enabled: false },
     host: '127.0.0.1',
     port: 4173,
   }
@@ -176,7 +174,6 @@ export function createSiteServer(options = {}) {
   const port = Number(options.port ?? process.env.SITE_PORT ?? process.env.PORT ?? config.port ?? 4173)
   const host = options.host || process.env.HOST || config.host || '127.0.0.1'
   const relayUrl = (options.relayUrl || process.env.ZHIHU_A2A_SERVER || 'http://127.0.0.1:18520').replace(/\/+$/, '')
-  const oauth = options.oauth || createOAuth(config, options.oauthDeps)
 
   const server = http.createServer(async (req, res) => {
     const reqHost = req.headers.host || `${host}:${port}`
@@ -189,41 +186,7 @@ export function createSiteServer(options = {}) {
         return sendJson(res, 200, {
           ok: true,
           project: config.projectName || 'qiansizhihu-a2a',
-          oauthEnabled: Boolean(config.oauth?.enabled),
         })
-      }
-
-      if (method === 'GET' && urlPath === '/api/oauth/status') {
-        return sendJson(res, 200, { ok: true, ...(await oauth.status(req, res)) })
-      }
-
-      if (method === 'GET' && urlPath === '/api/oauth/start') {
-        try {
-          return sendRedirect(res, await oauth.start(req, res))
-        } catch (error) {
-          oauth.record(req, res, error)
-          return sendRedirect(res, '/?oauth=error#oauth')
-        }
-      }
-
-      if (method === 'GET' && urlPath === '/auth/callback') {
-        try {
-          await oauth.callback(req, res, urlObj)
-          return sendRedirect(res, '/?oauth=success#oauth')
-        } catch (error) {
-          oauth.record(req, res, error)
-          return sendRedirect(res, '/?oauth=error#oauth')
-        }
-      }
-
-      if (method === 'POST' && urlPath === '/api/oauth/run-all') {
-        const payload = await oauth.runAll(req, res)
-        return sendJson(res, 200, { ok: true, ...payload })
-      }
-
-      if (method === 'POST' && urlPath === '/api/oauth/logout') {
-        oauth.logout(req, res)
-        return sendJson(res, 200, { ok: true })
       }
 
       if (method === 'GET' && urlPath === '/api/metrics') {
@@ -280,6 +243,7 @@ export function createSiteServer(options = {}) {
       const ext = path.extname(resolved)
       const headers = {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+        'Cache-Control': 'no-cache',
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'no-referrer',
       }
@@ -289,7 +253,7 @@ export function createSiteServer(options = {}) {
       res.writeHead(200, headers)
       fs.createReadStream(resolved).pipe(res)
     } catch (error) {
-      sendJson(res, error?.code === 'LOGIN_REQUIRED' ? 401 : 500, {
+      sendJson(res, 500, {
         ok: false,
         error: {
           code: error?.code || 'REQUEST_FAILED',

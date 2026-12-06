@@ -1,7 +1,7 @@
 /**
  * Core domain types for Zhihu Epistemic A2A Skill.
  */
-export type AuthMode = 'cli' | 'oauth' | 'mock'
+export type AuthMode = 'cli' | 'memory' | 'mock'
 
 export type ContactStatus = 'ACTIVE' | 'REVOKED'
 

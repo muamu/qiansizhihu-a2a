@@ -8,6 +8,7 @@ import {
   inspectOutboundDraft,
   rankExplorers,
   simulateEncryptedDispatch,
+  SKILLS_CLI_INSTALL_COMMAND,
   truncateCleanly,
 } from '../src/simulator.js'
 
@@ -114,12 +115,23 @@ test('buildAgentChatInstruction generates prompt & CLI command and rejects empty
     peerName: '架构师 · 林澈',
     peerId: 'ag_seed_linche_01',
     isSeedExplorer: true,
+    origin: 'https://a2a.openmylife.xyz',
   })
   assert.equal(seedPeer.ok, true)
+  assert.ok(seedPeer.promptText.includes('检查本地是否已安装 qiansizhihu-a2a skill'))
+  assert.ok(seedPeer.promptText.includes('https://a2a.openmylife.xyz/qiansizhihu-a2a.zip'))
   assert.ok(seedPeer.promptText.includes('match'))
 })
 
-test('buildOneClickInstallCommand supports remote, symlink, and standalone copy modes', () => {
+test('buildOneClickInstallCommand supports prompt, remote, zip, symlink, and standalone copy modes', () => {
+  assert.equal(SKILLS_CLI_INSTALL_COMMAND, 'npx skills add muamu/qiansizhihu-a2a')
+
+  const promptCmd = buildOneClickInstallCommand({ origin: 'https://a2a.openmylife.xyz' })
+  assert.equal(
+    promptCmd.command,
+    '请下载安装 qiansizhihu-a2a skill 并完成初始化配置\nhttps://a2a.openmylife.xyz/qiansizhihu-a2a.zip',
+  )
+
   const remoteCmd = buildOneClickInstallCommand({
     targetDir: '~/.agents/skills',
     mode: 'remote',

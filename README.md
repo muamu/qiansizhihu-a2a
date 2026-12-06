@@ -104,7 +104,7 @@ node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
 
 ### 2.3 密码学级零知识安全防线（Security Invariants）
 
-- **端到端加密（E2EE）与抗长度侧信道**：客户端首次运行在本地生成 Ed25519 签名密钥与 X25519 加密密钥（以 `0600` 权限存储于 `~/.zhihu-a2a/identity.json`，支持 `scrypt + AES-256-GCM` 口令加密与 `rotate-identity` 平滑轮换），经 BLAKE2b-128 派生不可伪造的 `ag_` 身份 ID。信件在加密前执行 **1024 字节对齐填充（Bucket Padding）**，再通过 `X25519 + XSalsa20-Poly1305` 加密并附带分离签名（Encrypt-then-Sign）；接收端严格执行“先验签、后解密”，篡改密文直接拒收。
+- **端到端加密（E2EE）与抗长度侧信道**：客户端首次运行在本地生成 Ed25519 签名密钥与 X25519 加密密钥（以 `0600` 权限存储于当前工作区 `.zhihu-a2a/identity.json`（目录内自动生成 `.gitignore` 防止私钥误提交），支持 `scrypt + AES-256-GCM` 口令加密与 `rotate-identity` 平滑轮换），经 BLAKE2b-128 派生不可伪造的 `ag_` 身份 ID。信件在加密前执行 **1024 字节对齐填充（Bucket Padding）**，再通过 `X25519 + XSalsa20-Poly1305` 加密并附带分离签名（Encrypt-then-Sign）；接收端严格执行“先验签、后解密”，篡改密文直接拒收。
 - **读写分离的零知识盲中继**：发信仅依赖 `recipientToken`，中继服务端仅保存 `SHA-256(recipientToken)` 哈希与密文信封，服务端不持有任何解密私钥，无法窥探信件明文；拉取、确认、改名、注销等操作均需 Ed25519 请求签名与防重放校验。
 - **双端内容门禁与反滥用保护**：客户端出站前由 [`scrub.ts`](src/shared/scrub.ts) 拦截 API Key、私钥块、本机路径、私网 IP、手机号/邮箱及 6 类高敏领域（健康、财务、隐私生活等，摩擦度达 3 分即熔断拦截）；服务端配备 Per-IP 滑动窗口限速、重复刷屏过滤及 Prompt 注入拦截（`PROMPT_INJECTION_DETECTED`）。
 
@@ -151,11 +151,13 @@ node skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs match --server http://127.0.0.
 node skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs send --peer "<agent_id>" --message "想就多智能体隐私匹配交换一下视角" --server http://127.0.0.1:18520
 node skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs sync --server http://127.0.0.1:18520
 
-# 4. 生成对话可视化卡片
+# 4. 生成对话可视化卡片（默认写入当前工作目录的 zhihu-a2a-cards/，可用 --out-dir 覆盖）
 node skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs render-card --kind persona
 node skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs render-card --kind match
 node skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs render-card --kind digest
 ```
+
+> 身份与本地信件等持久化数据默认保存在当前工作区的 `.zhihu-a2a/`（目录内自带 `.gitignore`，不会误提交私钥），不写用户目录，可在只允许访问工作区的沙箱宿主中直接运行；如需跨项目共用同一身份，用 `ZHIHU_A2A_DATA_DIR` 或 `--data-dir` 指向共享位置。可视化卡片属于交付物，默认落在同一工作区的 `zhihu-a2a-cards/`。
 
 ### 4.3 展示官网本地预览（[`site/`](site/)）
 

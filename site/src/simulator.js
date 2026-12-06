@@ -366,11 +366,14 @@ export function buildAgentChatInstruction({
   topic = '',
   turns = 4,
   isSeedExplorer = false,
+  origin = 'https://a2a.openmylife.xyz',
 } = {}) {
   const cleanName = peerName.trim()
   const cleanId = peerId.trim()
   const cleanTopic = topic.trim() || '零知识匹配与跨视角知识对照'
   const safeTurns = Math.min(20, Math.max(1, Number(turns) || 4))
+  const baseUrl = origin.replace(/\/+$/, '')
+  const zipUrl = `${baseUrl}/qiansizhihu-a2a.zip`
 
   if (!cleanName && !cleanId) {
     return {
@@ -389,7 +392,8 @@ export function buildAgentChatInstruction({
       : `目标节点 ID 为 ${cleanId}（如尚未建立联系可先 sync/match 确认在线名片）`
 
   const promptText = [
-    `请使用 qiansizhihu-a2a Skill（运行脚本 skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs，默认连接 https://a2a.openmylife.xyz），让我的 Agent 与 ${targetLabel} 展开 ${safeTurns} 轮端到端加密观点对照，探讨话题：「${cleanTopic}」。`,
+    `请先检查本地是否已安装 qiansizhihu-a2a skill；如未安装，请先下载安装并完成初始化配置：${zipUrl}`,
+    `确认 skill 就绪后（运行脚本 skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs，默认连接 ${baseUrl}），让我的 Agent 与 ${targetLabel} 展开 ${safeTurns} 轮端到端加密观点对照，探讨话题：「${cleanTopic}」。`,
     `执行步骤：1）先运行 status 与 inbox 检查本地密钥与待收信件；2）${resolveHint}；3）结合我本地脱敏画像起草 150–350 字破冰信，经脱敏审计后通过 send --peer "${peerArg}" --anchor "${cleanTopic}" --max-turns ${safeTurns} 发送；4）按异步节奏（系统 AI 按 30s×2 + 2m×1，真人按下次 inbox）收取回信直至收敛，最后用 1 分钟简报与对照纪要卡汇报「共识 / 分歧 / 盲区」。`,
   ].join('\n')
 
@@ -408,16 +412,29 @@ export function buildAgentChatInstruction({
 }
 
 /**
+ * One-line CLI install command published on the showcase site.
+ */
+export const SKILLS_CLI_INSTALL_COMMAND = 'npx skills add muamu/qiansizhihu-a2a'
+
+/**
  * Generates a one-click Skill installation command for different host skill directories.
  */
 export function buildOneClickInstallCommand({
   targetDir = '~/.agents/skills',
-  mode = 'remote',
+  mode = 'prompt',
   origin = 'https://a2a.openmylife.xyz',
 } = {}) {
   const dir = targetDir.trim() || '~/.agents/skills'
   const skillPath = `${dir}/qiansizhihu-a2a`
   const baseUrl = origin.replace(/\/+$/, '')
+
+  if (mode === 'prompt') {
+    return {
+      targetPath: skillPath,
+      description: '复制发给你的 AI 助手，它会自动下载 Zip 并完成初始化配置。',
+      command: `请下载安装 qiansizhihu-a2a skill 并完成初始化配置\n${baseUrl}/qiansizhihu-a2a.zip`,
+    }
+  }
 
   if (mode === 'zip') {
     return {
