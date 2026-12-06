@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.data/
+.env
+*.db
+*.db-wal
+*.db-shm
+a2a.openmylife.xyz_nginx/
+reports/
+.DS_Store

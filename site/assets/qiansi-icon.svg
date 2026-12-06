@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="qiansi-arm-primary" x1="10" y1="8" x2="46" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0066FF" />
+      <stop offset="100%" stop-color="#004CE0" />
+    </linearGradient>
+    <linearGradient id="qiansi-arm-secondary" x1="54" y1="56" x2="18" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <path d="M 10 35 V 20 C 10 13.37 15.37 8 22 8 H 39 C 42.31 8 45 10.69 45 14 C 45 17.31 42.31 20 39 20 H 24 C 22.9 20 22 20.9 22 22 V 35 C 22 38.31 19.31 41 16 41 C 12.69 41 10 38.31 10 35 Z" fill="url(#qiansi-arm-primary)" />
+  <path d="M 54 29 V 44 C 54 50.63 48.63 56 42 56 H 25 C 21.69 56 19 53.31 19 50 C 19 46.69 21.69 44 25 44 H 40 C 41.1 44 42 43.1 42 42 V 29 C 42 25.69 44.69 23 48 23 C 51.31 23 54 25.69 54 29 Z" fill="url(#qiansi-arm-secondary)" />
+  <path d="M 32 25.2 L 38.8 32 L 32 38.8 L 25.2 32 Z" fill="#0066FF" />
+  <circle cx="32" cy="32" r="2.2" fill="#FFFFFF" />
+</svg>

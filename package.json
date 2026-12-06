@@ -1,0 +1,31 @@
+{
+  "name": "qiansizhihu-a2a",
+  "version": "0.1.0",
+  "description": "Zhihu Hackathon S3 (AI × 知识与探索) — Privacy-preserving Epistemic A2A Skill with Zhihu Profile Adapter, Blind Relay, Match Directory, and Conversational Visual Cards.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "zhihu-a2a": "./dist/bin/zhihu-a2a.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:skill": "./node_modules/.pnpm/node_modules/.bin/esbuild bin/zhihu-a2a.ts --bundle --platform=node --target=node22 --format=esm --outfile=scripts/zhihu-a2a.mjs --banner:js=\"import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "tweetnacl": "^1.0.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
