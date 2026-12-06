@@ -7,4 +7,5 @@ dist/
 *.db-shm
 a2a.openmylife.xyz_nginx/
 reports/
+internal/
 .DS_Store
