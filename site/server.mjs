@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const ROOT_DIR = path.resolve(__dirname, '..')
+const SKILL_DIR = path.join(ROOT_DIR, 'skills', 'qiansizhihu-a2a')
 const PORT = Number(process.env.SITE_PORT || 4173)
 const RELAY_URL = (process.env.ZHIHU_A2A_SERVER || 'http://127.0.0.1:18520').replace(/\/+$/, '')
 
@@ -44,7 +44,7 @@ function readLocalTelemetry() {
   }
 
   try {
-    const bundlePath = path.join(ROOT_DIR, 'scripts', 'zhihu-a2a.mjs')
+    const bundlePath = path.join(SKILL_DIR, 'scripts', 'zhihu-a2a.mjs')
     if (fs.existsSync(bundlePath)) {
       baseline.bundle_kb = Math.round(fs.statSync(bundlePath).size / 1024)
     }
@@ -158,8 +158,8 @@ const server = http.createServer(async (req, res) => {
       res.end('Not Found')
       return
     }
-    const target = path.resolve(ROOT_DIR, rel)
-    if (!target.startsWith(ROOT_DIR) || !fs.existsSync(target)) {
+    const target = path.resolve(SKILL_DIR, rel)
+    if (!target.startsWith(SKILL_DIR) || !fs.existsSync(target)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
       res.end('Not Found')
       return

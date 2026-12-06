@@ -275,7 +275,11 @@ describe('Canonical Domains, Relationships, Passphrase Encryption & Rotation (P1
     expect(isEncryptedIdentity(enc)).toBe(true)
     expect(decryptIdentity(enc, 'my-strong-pass').agentId).toBe(id.agentId)
 
-    const client = new ZhihuA2AClient({ dataDir: dir, passphrase: 'secret-passphrase' })
+    const client = new ZhihuA2AClient({
+      dataDir: dir,
+      serverUrl: 'http://127.0.0.1:18520',
+      passphrase: 'secret-passphrase',
+    })
     const created = client.getOrCreateIdentity()
     const rawOnDisk = JSON.parse(readFileSync(join(dir, 'identity.json'), 'utf8'))
     expect(isEncryptedIdentity(rawOnDisk)).toBe(true)

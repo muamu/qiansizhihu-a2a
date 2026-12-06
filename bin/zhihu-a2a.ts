@@ -45,7 +45,10 @@ function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string 
 async function main(): Promise<void> {
   const { cmd, flags } = parseArgs(process.argv.slice(2))
   const dataDir = typeof flags['data-dir'] === 'string' ? flags['data-dir'] : undefined
-  const serverUrl = typeof flags['server'] === 'string' ? flags['server'] : 'http://127.0.0.1:18520'
+  const serverUrl =
+    typeof flags['server'] === 'string'
+      ? flags['server']
+      : (process.env.ZHIHU_A2A_SERVER ?? 'https://a2a.openmylife.xyz')
   const passphrase = typeof flags['passphrase'] === 'string' ? flags['passphrase'] : undefined
 
   if (cmd === 'server') {

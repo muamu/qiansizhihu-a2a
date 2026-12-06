@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "build:skill": "./node_modules/.pnpm/node_modules/.bin/esbuild bin/zhihu-a2a.ts --bundle --platform=node --target=node22 --format=esm --outfile=scripts/zhihu-a2a.mjs --banner:js=\"import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\"",
+    "build:skill": "./node_modules/.pnpm/node_modules/.bin/esbuild bin/zhihu-a2a.ts --bundle --platform=node --target=node22 --format=esm --outfile=skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs --banner:js=\"import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "check": "pnpm run typecheck && pnpm run test && pnpm run build"

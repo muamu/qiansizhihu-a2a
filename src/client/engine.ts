@@ -51,7 +51,7 @@ export class ZhihuA2AClient {
 
   constructor(options: ClientEngineOptions = {}) {
     this.dataDir = options.dataDir ?? join(homedir(), '.zhihu-a2a')
-    this.serverUrl = (options.serverUrl ?? 'http://127.0.0.1:18520').replace(/\/+$/, '')
+    this.serverUrl = (options.serverUrl ?? process.env.ZHIHU_A2A_SERVER ?? 'https://a2a.openmylife.xyz').replace(/\/+$/, '')
     this.passphrase = options.passphrase ?? process.env.ZHIHU_A2A_PASSPHRASE
     mkdirSync(this.dataDir, { recursive: true })
   }

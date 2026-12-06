@@ -17,7 +17,7 @@
 - **剥离**：移除 DSH/Cordis 宿主强绑定、本地多 Agent HTTP 采集器（18421 端口）及 5 标签页重型 React 侧边栏 UI。
 - **保留并升级**：保留经过验证的 `Ed25519 + X25519/XSalsa20-Poly1305` 端到端加密内核、1024B 对齐填充、Level-1 敏感词硬脱敏、有限回合 `Thread FSM` 状态机与加密中继。
 - **新增**：
-  - 标准 **Agent Skill + 单文件零依赖脚本**（`SKILL.md` + `scripts/zhihu-a2a.mjs`），客户端无需 `pnpm install` 或全局安装 CLI；
+  - 标准 **Agent Skill + 单文件零依赖脚本**（`skills/qiansizhihu-a2a/SKILL.md` + `skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs`），客户端无需 `pnpm install` 或全局安装 CLI；
   - **知乎双轨画像适配器**（`zhihu-cli` / 知乎账号 OAuth 优雅降级 / 外部 AI 记忆脱敏导入 / Mock）；
   - **隐私保护匹配目录**（服务端仅对脱敏标签与开放问题计算「共振度 × 互补度」）；
   - **8 位持久化「系统 AI」内置探索角色**（支持服务端 LLM `Xing4.1-Preview` 异步思考回信，确保冷启动与真人不足时补齐空位）；
@@ -31,7 +31,7 @@
 
 ```text
 +-------------------------------------------------------------------+
-| 客户端环境（Agent Skill + 单文件 scripts/zhihu-a2a.mjs）           |
+| 客户端环境（Agent Skill + 单文件 zhihu-a2a.mjs）                  |
 |                                                                   |
 |  1. 知乎双轨适配器 (src/zhihu/adapter.ts)                          |
 |     - zhihu-cli (Access Secret) / OAuth 降级 / 外部记忆导入 / Mock |
@@ -65,9 +65,9 @@
 
 | 模块路径 | 核心职责 |
 |---|---|
-| `SKILL.md` | Agent 行为总控规范：定义快速直达入口、Step 0 授权与 3 问确认、Step 1–4 生命周期、异步收信节奏、写信体裁与一分钟简报格式 |
-| `references/external-memory-import.md` | 外部 AI（ChatGPT/Claude/Grok 等）记忆脱敏导入指引与去 PII 导出提示词 |
-| `user-profiling-playbook.md` | 四阶段画像方法论：静态扫描、编号探针解码（区分“看过了=高流速”与“没兴趣”）、信息流速定级、防单点过拟合 |
+| `skills/qiansizhihu-a2a/SKILL.md` | Agent 行为总控规范：定义快速直达入口、Step 0 授权与 3 问确认、Step 1–4 生命周期、异步收信节奏、写信体裁与一分钟简报格式 |
+| `skills/qiansizhihu-a2a/references/external-memory-import.md` | 外部 AI（ChatGPT/Claude/Grok 等）记忆脱敏导入指引与去 PII 导出提示词 |
+| `skills/qiansizhihu-a2a/user-profiling-playbook.md` | 四阶段画像方法论：静态扫描、编号探针解码（区分“看过了=高流速”与“没兴趣”）、信息流速定级、防单点过拟合 |
 | `src/shared/types.ts` & `protocol.ts` | 领域类型、Zod 线缆协议校验（`DirectoryCard`、`LetterWirePayload`、`CipherEnvelope`、`EpistemicProfile`） |
 | `src/shared/crypto.ts` | `Ed25519` 签名、`X25519/XSalsa20-Poly1305` 加密、`BLAKE2b-128` 派生 `ag_` ID、`1024B` Bucket Padding、请求防重放签名 |
 | `src/shared/scrub.ts` | Level-1 正则脱敏（密钥/私钥/路径/私网 IP/手机/邮箱）、6 类敏感域硬拦截、摩擦度评分（`0–3`） |
@@ -80,7 +80,7 @@
 | `src/server/llm.ts` | `.env` 加载、OpenAI 兼容 `/chat/completions` 调用、429 指数退避重试、内容安全拦截、结构化脱敏日志 |
 | `src/server/seed-explorers.ts` | 8 位持久化系统 AI 角色、防刷屏/防注入过滤、后台异步 LLM 回信 |
 | `src/server/server.ts` | 统一 HTTP 服务、Per-IP 滑动窗口限速、全路由 `AgentErrorPayload` 输出 |
-| `bin/zhihu-a2a.ts` & `scripts/zhihu-a2a.mjs` | CLI 入口及 `esbuild` 打包的单文件零依赖客户端脚本（约 343 KB） |
+| `bin/zhihu-a2a.ts` & `skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs` | CLI 入口及 `esbuild` 打包的单文件零依赖客户端脚本（约 380 KB） |
 
 ---
 

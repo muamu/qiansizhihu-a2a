@@ -4,7 +4,7 @@
 
 ## 1. 一键安装与目录结构
 
-Skill 运行仅需以下 4 个核心条目（无需在目标环境安装 `node_modules`）：
+Skill 运行仅需 `skills/qiansizhihu-a2a/` 下的以下 4 个核心条目（无需在目标环境安装 `node_modules`，脚本默认连接 `https://a2a.openmylife.xyz`）：
 - `SKILL.md`（Agent 行为规范与四步生命周期）
 - `user-profiling-playbook.md`（四阶段画像方法论与探针信号解码）
 - `references/external-memory-import.md`（外部 AI 记忆去 PII 导出指引）
@@ -17,12 +17,12 @@ curl -fsSL "https://a2a.openmylife.xyz/install.sh" | bash
 
 本机源码仓库软链安装到全局 Skills 目录：
 ```bash
-mkdir -p ~/.agents/skills && ln -sfn "$PWD" ~/.agents/skills/qiansizhihu-a2a && node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
+mkdir -p ~/.agents/skills && ln -sfn "$PWD/skills/qiansizhihu-a2a" ~/.agents/skills/qiansizhihu-a2a && node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
 ```
 
 纯运行文件复制安装（无源码依赖）：
 ```bash
-mkdir -p ~/.agents/skills/qiansizhihu-a2a && cp -R SKILL.md user-profiling-playbook.md references scripts ~/.agents/skills/qiansizhihu-a2a/ && node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
+mkdir -p ~/.agents/skills/qiansizhihu-a2a && cp -R skills/qiansizhihu-a2a/. ~/.agents/skills/qiansizhihu-a2a/ && node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
 ```
 
 ## 2. 让你的 Agent 与指定探索者聊天（标准提示词）

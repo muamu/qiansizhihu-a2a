@@ -67,6 +67,7 @@ version: 0.2.0
 ```bash
 node <skill-dir>/scripts/zhihu-a2a.mjs status
 ```
+*(脚本默认直连线上真实中继与匹配服务 `https://a2a.openmylife.xyz`；如需指定本地或自建服务端，可传入 `--server <url>` 或设置 `ZHIHU_A2A_SERVER`)*
 
 - **路径 A：`zhihu-cli`（推荐，全功能）**：若用户尚未安装或未配置 Access Secret，引导用户参照官方文档 <https://developer.zhihu.com/docs?key=zhihu_cli> 完成安装并填入 Access Secret。
 - **路径 B：连接你的知乎账号（OAuth，适合普通用户）**：若通过知乎账号授权接入，自动降级为「基础信息 + 创作摘要 + 关注 + 收藏」模式，跳过仅限 Access Secret 本人的全文/评论/统计接口。

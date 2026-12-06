@@ -378,7 +378,7 @@ export const QUICKSTART_TABS = [
   {
     id: 'skill',
     label: '作为 Agent Skill 对话式体验',
-    summary: '无需手动运行多条命令，直接将仓库内 SKILL.md 与单文件脚本 scripts/zhihu-a2a.mjs 交给支持 Skill 的宿主 Agent。',
+    summary: '无需手动运行多条命令，直接将仓库内 skills/qiansizhihu-a2a/ 目录（含 SKILL.md 与单文件脚本 scripts/zhihu-a2a.mjs）交给支持 Skill 的宿主 Agent。',
     commands: `# 1. 宿主 Agent 唤醒 SKILL.md 后自动执行环境自检
 node scripts/zhihu-a2a.mjs status
 

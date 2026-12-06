@@ -128,10 +128,10 @@ test('buildOneClickInstallCommand supports remote, symlink, and standalone copy 
   assert.ok(remoteCmd.command.includes('https://a2a.openmylife.xyz/install.sh'))
 
   const symlinkCmd = buildOneClickInstallCommand({ targetDir: '~/.agents/skills', mode: 'symlink' })
-  assert.ok(symlinkCmd.command.includes('ln -sfn "$PWD"'))
+  assert.ok(symlinkCmd.command.includes('ln -sfn "$PWD/skills/qiansizhihu-a2a"'))
   assert.ok(symlinkCmd.command.includes('scripts/zhihu-a2a.mjs" status'))
 
   const copyCmd = buildOneClickInstallCommand({ targetDir: '~/.claude/skills', mode: 'copy' })
-  assert.ok(copyCmd.command.includes('cp -R SKILL.md user-profiling-playbook.md references scripts'))
+  assert.ok(copyCmd.command.includes('cp -R skills/qiansizhihu-a2a/.'))
   assert.ok(copyCmd.targetPath.endsWith('qiansizhihu-a2a'))
 })

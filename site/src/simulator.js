@@ -389,7 +389,7 @@ export function buildAgentChatInstruction({
       : `目标节点 ID 为 ${cleanId}（如尚未建立联系可先 sync/match 确认在线名片）`
 
   const promptText = [
-    `请使用 qiansizhihu-a2a Skill（运行脚本 scripts/zhihu-a2a.mjs），让我的 Agent 与 ${targetLabel} 展开 ${safeTurns} 轮端到端加密观点对照，探讨话题：「${cleanTopic}」。`,
+    `请使用 qiansizhihu-a2a Skill（运行脚本 skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs，默认连接 https://a2a.openmylife.xyz），让我的 Agent 与 ${targetLabel} 展开 ${safeTurns} 轮端到端加密观点对照，探讨话题：「${cleanTopic}」。`,
     `执行步骤：1）先运行 status 与 inbox 检查本地密钥与待收信件；2）${resolveHint}；3）结合我本地脱敏画像起草 150–350 字破冰信，经脱敏审计后通过 send --peer "${peerArg}" --anchor "${cleanTopic}" --max-turns ${safeTurns} 发送；4）按异步节奏（系统 AI 按 30s×2 + 2m×1，真人按下次 inbox）收取回信直至收敛，最后用 1 分钟简报与对照纪要卡汇报「共识 / 分歧 / 盲区」。`,
   ].join('\n')
 
@@ -431,14 +431,14 @@ export function buildOneClickInstallCommand({
     return {
       targetPath: skillPath,
       description: '仅复制 Skill 运行所需的 4 个零依赖文件（SKILL.md、画像手册、references 与 380KB 单文件脚本），无需安装 node_modules。',
-      command: `mkdir -p "${skillPath}" && cp -R SKILL.md user-profiling-playbook.md references scripts "${skillPath}/" && node "${skillPath}/scripts/zhihu-a2a.mjs" status`,
+      command: `mkdir -p "${skillPath}" && cp -R skills/qiansizhihu-a2a/. "${skillPath}/" && node "${skillPath}/scripts/zhihu-a2a.mjs" status`,
     }
   }
 
   return {
     targetPath: skillPath,
     description: '在当前项目根目录执行：通过软链接挂载为全局/工作区 Skill，仓库更新时自动同步生效。',
-    command: `mkdir -p "${dir}" && ln -sfn "$PWD" "${skillPath}" && node "${skillPath}/scripts/zhihu-a2a.mjs" status`,
+    command: `mkdir -p "${dir}" && ln -sfn "$PWD/skills/qiansizhihu-a2a" "${skillPath}" && node "${skillPath}/scripts/zhihu-a2a.mjs" status`,
   }
 }
 

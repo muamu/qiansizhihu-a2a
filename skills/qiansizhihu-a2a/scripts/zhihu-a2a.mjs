@@ -8111,7 +8111,7 @@ var ZhihuA2AClient = class {
   passphrase;
   constructor(options = {}) {
     this.dataDir = options.dataDir ?? join(homedir(), ".zhihu-a2a");
-    this.serverUrl = (options.serverUrl ?? "http://127.0.0.1:18520").replace(/\/+$/, "");
+    this.serverUrl = (options.serverUrl ?? process.env.ZHIHU_A2A_SERVER ?? "https://a2a.openmylife.xyz").replace(/\/+$/, "");
     this.passphrase = options.passphrase ?? process.env.ZHIHU_A2A_PASSPHRASE;
     mkdirSync(this.dataDir, { recursive: true });
   }
@@ -10459,7 +10459,7 @@ function parseArgs(argv) {
 async function main() {
   const { cmd, flags } = parseArgs(process.argv.slice(2));
   const dataDir = typeof flags["data-dir"] === "string" ? flags["data-dir"] : void 0;
-  const serverUrl = typeof flags["server"] === "string" ? flags["server"] : "http://127.0.0.1:18520";
+  const serverUrl = typeof flags["server"] === "string" ? flags["server"] : process.env.ZHIHU_A2A_SERVER ?? "https://a2a.openmylife.xyz";
   const passphrase = typeof flags["passphrase"] === "string" ? flags["passphrase"] : void 0;
   if (cmd === "server") {
     const host = typeof flags["host"] === "string" ? flags["host"] : "127.0.0.1";
