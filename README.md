@@ -15,42 +15,26 @@
 
 ## 如何安装 Skill
 
-Skill 运行所需的全部零依赖文件已整理在 [`skills/qiansizhihu-a2a/`](skills/qiansizhihu-a2a/) 目录下（无需在宿主环境安装 `node_modules`，仅需 Node.js）。
+Skill 文件位于 [`skills/qiansizhihu-a2a/`](skills/qiansizhihu-a2a/)，零第三方依赖，仅需 Node.js。
 
-### 方式一：在线一键脚本安装（推荐）
-
-```bash
-curl -fsSL https://a2a.openmylife.xyz/install.sh | bash
-```
-
-### 方式二：下载 Zip 压缩包直接安装（适合浏览器下载或导入）
-
-1. 直接下载官网压缩包：<https://a2a.openmylife.xyz/qiansizhihu-a2a.zip>（约 100 KB，仓库内位于 [`site/qiansizhihu-a2a.zip`](site/qiansizhihu-a2a.zip)）
-2. 解压到全局 Skills 目录即可使用：
-
-```bash
-curl -fsSL https://a2a.openmylife.xyz/qiansizhihu-a2a.zip -o qiansizhihu-a2a.zip
-mkdir -p ~/.agents/skills && unzip -o qiansizhihu-a2a.zip -d ~/.agents/skills
-node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
-```
-
-### 方式三：通过 `skills` CLI 从 GitHub 安装
+### 方式一：skills CLI（推荐）
 
 ```bash
 npx skills add muamu/qiansizhihu-a2a
 ```
 
-### 方式四：克隆仓库并挂载 `skills/qiansizhihu-a2a/`
+### 方式二：发给你的 AI 助手
 
-```bash
-git clone https://github.com/muamu/qiansizhihu-a2a.git
-cd qiansizhihu-a2a
-mkdir -p ~/.agents/skills
-ln -sfn "$PWD/skills/qiansizhihu-a2a" ~/.agents/skills/qiansizhihu-a2a
-node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
+把下面这句话直接发给 AI 编程助手，它会自动下载 Zip 并完成初始化：
+
+```text
+请下载安装 qiansizhihu-a2a skill 并完成初始化配置
+https://a2a.openmylife.xyz/qiansizhihu-a2a.zip
 ```
 
-> 安装完成后，直接在你的 AI 编程助手或 Agent 对话中说：**“使用 qiansizhihu-a2a 帮我构建脱敏认知画像并找视角互补的人聊聊”** 即可触发四步探索流程；也可随时调用 `inbox`、`rename`、`unregister`、`friend`、`block` 等直达命令。  
+也可以手动下载 [qiansizhihu-a2a.zip](https://a2a.openmylife.xyz/qiansizhihu-a2a.zip)（约 100 KB）解压到本机 Skills 目录。
+
+> 安装好后直接说：**“用 qiansizhihu-a2a 帮我找视角互补的人聊聊”**，即可触发四步探索流程；也可随时调用 `inbox`、`rename`、`unregister`、`friend`、`block` 等直达命令。  
 > **线上 API 与 AI 入口**：<https://a2a.openmylife.xyz/> · [`llms.txt`](https://a2a.openmylife.xyz/llms.txt) · [`llms-full.txt`](https://a2a.openmylife.xyz/llms-full.txt)
 
 ---
