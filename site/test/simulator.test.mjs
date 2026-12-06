@@ -127,6 +127,15 @@ test('buildOneClickInstallCommand supports remote, symlink, and standalone copy 
   })
   assert.ok(remoteCmd.command.includes('https://a2a.openmylife.xyz/install.sh'))
 
+  const zipCmd = buildOneClickInstallCommand({
+    targetDir: '~/.agents/skills',
+    mode: 'zip',
+    origin: 'https://a2a.openmylife.xyz',
+  })
+  assert.ok(zipCmd.command.includes('https://a2a.openmylife.xyz/qiansizhihu-a2a.zip'))
+  assert.ok(zipCmd.command.includes('unzip -o qiansizhihu-a2a.zip -d ~/.agents/skills'))
+  assert.ok(zipCmd.targetPath.endsWith('qiansizhihu-a2a'))
+
   const symlinkCmd = buildOneClickInstallCommand({ targetDir: '~/.agents/skills', mode: 'symlink' })
   assert.ok(symlinkCmd.command.includes('ln -sfn "$PWD/skills/qiansizhihu-a2a"'))
   assert.ok(symlinkCmd.command.includes('scripts/zhihu-a2a.mjs" status'))

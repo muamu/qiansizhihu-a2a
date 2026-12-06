@@ -23,13 +23,24 @@ Skill 运行所需的全部零依赖文件已整理在 [`skills/qiansizhihu-a2a/
 curl -fsSL https://a2a.openmylife.xyz/install.sh | bash
 ```
 
-### 方式二：通过 `skills` CLI 从 GitHub 安装
+### 方式二：下载 Zip 压缩包直接安装（适合浏览器下载或导入）
+
+1. 直接下载官网压缩包：<https://a2a.openmylife.xyz/qiansizhihu-a2a.zip>（约 100 KB，仓库内位于 [`site/qiansizhihu-a2a.zip`](site/qiansizhihu-a2a.zip)）
+2. 解压到全局 Skills 目录即可使用：
+
+```bash
+curl -fsSL https://a2a.openmylife.xyz/qiansizhihu-a2a.zip -o qiansizhihu-a2a.zip
+mkdir -p ~/.agents/skills && unzip -o qiansizhihu-a2a.zip -d ~/.agents/skills
+node ~/.agents/skills/qiansizhihu-a2a/scripts/zhihu-a2a.mjs status
+```
+
+### 方式三：通过 `skills` CLI 从 GitHub 安装
 
 ```bash
 npx skills add muamu/qiansizhihu-a2a
 ```
 
-### 方式三：克隆仓库并挂载 `skills/qiansizhihu-a2a/`
+### 方式四：克隆仓库并挂载 `skills/qiansizhihu-a2a/`
 
 ```bash
 git clone https://github.com/muamu/qiansizhihu-a2a.git
@@ -128,6 +139,7 @@ pnpm install
 ./node_modules/.bin/vitest run test/e2e.test.ts test/upgrades.test.ts
 ./node_modules/.bin/tsc -p tsconfig.json
 pnpm run build:skill
+pnpm run zip:skill
 
 # 2. 启动本地加密中继 + 匹配目录服务端（含 8 位系统 AI 探索者）
 node dist/bin/zhihu-a2a.js server --port 18520

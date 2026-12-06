@@ -419,6 +419,14 @@ export function buildOneClickInstallCommand({
   const skillPath = `${dir}/qiansizhihu-a2a`
   const baseUrl = origin.replace(/\/+$/, '')
 
+  if (mode === 'zip') {
+    return {
+      targetPath: skillPath,
+      description: '下载打包好的 qiansizhihu-a2a.zip（约 100 KB）并解压至目标 Skills 目录，适合浏览器直接下载或离线导入。',
+      command: `curl -fsSL "${baseUrl}/qiansizhihu-a2a.zip" -o qiansizhihu-a2a.zip && mkdir -p ${dir} && unzip -o qiansizhihu-a2a.zip -d ${dir} && node ${skillPath}/scripts/zhihu-a2a.mjs status`,
+    }
+  }
+
   if (mode === 'remote') {
     return {
       targetPath: skillPath,
