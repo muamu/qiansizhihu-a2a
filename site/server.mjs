@@ -243,7 +243,6 @@ export function createSiteServer(options = {}) {
       const ext = path.extname(resolved)
       const headers = {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-        'Cache-Control': 'no-cache',
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'no-referrer',
       }

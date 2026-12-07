@@ -7893,14 +7893,12 @@ async function fetchZhihuSnapshotFromCli(cliPath = DEFAULT_ZHIHU_CLI_PATH, focus
   if (focusTopic && focusTopic.trim()) {
     qArgs.push("--query", focusTopic.trim());
   }
-  const [qRes, fRes, flRes, rfRes, cRes, hotRes] = await Promise.all([
-    runZhihuCliJson(cliPath, qArgs),
-    runZhihuCliJson(cliPath, ["me", "followees", "--limit", "20"]),
-    runZhihuCliJson(cliPath, ["me", "favorites", "lists", "--limit", "10"]),
-    runZhihuCliJson(cliPath, ["me", "favorites", "recent", "--limit", "15"]),
-    runZhihuCliJson(cliPath, ["me", "contents", "--type", "all", "--limit", "15"]),
-    runZhihuCliJson(cliPath, ["hot", "--limit", "10"])
-  ]);
+  const qRes = await runZhihuCliJson(cliPath, qArgs);
+  const fRes = await runZhihuCliJson(cliPath, ["me", "followees", "--limit", "20"]);
+  const flRes = await runZhihuCliJson(cliPath, ["me", "favorites", "lists", "--limit", "10"]);
+  const rfRes = await runZhihuCliJson(cliPath, ["me", "favorites", "recent", "--limit", "15"]);
+  const cRes = await runZhihuCliJson(cliPath, ["me", "contents", "--type", "all", "--limit", "15"]);
+  const hotRes = await runZhihuCliJson(cliPath, ["hot", "--limit", "10"]);
   const hotTopics = extractArrayItems(hotRes).map((x) => ({
     title: String(x.title ?? x.Title ?? "").trim(),
     url: x.url || x.Url ? String(x.url ?? x.Url) : void 0
@@ -7919,7 +7917,7 @@ async function fetchZhihuSnapshotFromCli(cliPath = DEFAULT_ZHIHU_CLI_PATH, focus
     url: x.url || x.Url ? String(x.url ?? x.Url) : void 0
   })).filter((x) => x.title.length > 0);
   const followees = extractArrayItems(fRes).map((x) => ({
-    name: String(x.name ?? x.Name ?? x.fullname ?? "").trim(),
+    name: String(x.name ?? x.Name ?? x.fullname ?? x.Fullname ?? "").trim(),
     headline: x.headline || x.Headline ? String(x.headline ?? x.Headline) : void 0
   })).filter((x) => x.name.length > 0);
   const favoriteLists = extractArrayItems(flRes).map((x) => ({
@@ -7928,7 +7926,8 @@ async function fetchZhihuSnapshotFromCli(cliPath = DEFAULT_ZHIHU_CLI_PATH, focus
   })).filter((x) => x.title.length > 0);
   const recentFavorites = extractArrayItems(rfRes).map((x) => ({
     title: String(x.title ?? x.Title ?? "").trim(),
-    summary: x.summary || x.Summary ? String(x.summary ?? x.Summary) : void 0
+    summary: x.summary || x.Summary ? String(x.summary ?? x.Summary) : void 0,
+    favlists: Array.isArray(x.Favlists) ? x.Favlists.map((f) => String(f.Title ?? f.title ?? "").trim()).filter((t) => t.length > 0) : void 0
   })).filter((x) => x.title.length > 0);
   const creations = extractArrayItems(cRes).map((x) => ({
     title: String(x.title ?? x.Title ?? "").trim(),
@@ -8024,11 +8023,15 @@ function buildEpistemicProfile(agentId, snapshot, nowSec = Math.floor(Date.now()
   const outputCount = snapshot.creations.length * 3;
   const total = inputCount + outputCount;
   const inputRatio = total === 0 ? 0.8 : Number((inputCount / total).toFixed(2));
-  const dormantClusters = snapshot.favoriteLists.slice(0, 3).map((fl) => ({
-    theme: scrubText(fl.title).cleanText,
-    item_count: fl.count ?? 5,
-    sample_titles: snapshot.recentFavorites.slice(0, 2).map((r) => scrubText(r.title).cleanText)
-  }));
+  const hasFavlistInfo = snapshot.recentFavorites.some((r) => r.favlists && r.favlists.length > 0);
+  const dormantClusters = snapshot.favoriteLists.slice(0, 3).map((fl, idx) => {
+    const matched = hasFavlistInfo ? snapshot.recentFavorites.filter((r) => r.favlists?.includes(fl.title)) : snapshot.recentFavorites.slice(idx * 2, idx * 2 + 2);
+    return {
+      theme: scrubText(fl.title).cleanText,
+      item_count: fl.count ?? 5,
+      sample_titles: matched.slice(0, 2).map((r) => scrubText(r.title).cleanText)
+    };
+  });
   const openQuestions = snapshot.recommendedQuestions.slice(0, 3).map((q) => scrubText(q.title).cleanText);
   if (openQuestions.length === 0) {
     openQuestions.push(`\u5173\u4E8E\u300C${detectedTags[0]}\u300D\uFF0C\u6709\u54EA\u4E9B\u5BB9\u6613\u88AB\u5FFD\u89C6\u7684\u5B9E\u8DF5\u7EA6\u675F\uFF1F`);

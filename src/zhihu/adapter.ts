@@ -22,7 +22,7 @@ export interface RawZhihuSnapshot {
   displayName: string
   followees: Array<{ name: string; headline?: string }>
   favoriteLists: Array<{ title: string; count?: number }>
-  recentFavorites: Array<{ title: string; summary?: string }>
+  recentFavorites: Array<{ title: string; summary?: string; favlists?: string[] }>
   creations: Array<{ title: string; summary?: string; likeCount?: number; contentType?: string }>
   recommendedQuestions: Array<{ title: string; url?: string }>
   hotTopics?: Array<{ title: string; url?: string }>
@@ -61,14 +61,13 @@ export async function fetchZhihuSnapshotFromCli(
     qArgs.push('--query', focusTopic.trim())
   }
 
-  const [qRes, fRes, flRes, rfRes, cRes, hotRes] = await Promise.all([
-    runZhihuCliJson(cliPath, qArgs),
-    runZhihuCliJson(cliPath, ['me', 'followees', '--limit', '20']),
-    runZhihuCliJson(cliPath, ['me', 'favorites', 'lists', '--limit', '10']),
-    runZhihuCliJson(cliPath, ['me', 'favorites', 'recent', '--limit', '15']),
-    runZhihuCliJson(cliPath, ['me', 'contents', '--type', 'all', '--limit', '15']),
-    runZhihuCliJson(cliPath, ['hot', '--limit', '10']),
-  ])
+  // zhihu-cli 并发请求会被服务端限流并静默返回错误，必须串行执行以保证画像数据完整
+  const qRes = await runZhihuCliJson(cliPath, qArgs)
+  const fRes = await runZhihuCliJson(cliPath, ['me', 'followees', '--limit', '20'])
+  const flRes = await runZhihuCliJson(cliPath, ['me', 'favorites', 'lists', '--limit', '10'])
+  const rfRes = await runZhihuCliJson(cliPath, ['me', 'favorites', 'recent', '--limit', '15'])
+  const cRes = await runZhihuCliJson(cliPath, ['me', 'contents', '--type', 'all', '--limit', '15'])
+  const hotRes = await runZhihuCliJson(cliPath, ['hot', '--limit', '10'])
 
   const hotTopics = extractArrayItems(hotRes)
     .map((x) => ({
@@ -103,7 +102,7 @@ export async function fetchZhihuSnapshotFromCli(
 
   const followees = extractArrayItems(fRes)
     .map((x) => ({
-      name: String(x.name ?? x.Name ?? x.fullname ?? '').trim(),
+      name: String(x.name ?? x.Name ?? x.fullname ?? x.Fullname ?? '').trim(),
       headline: x.headline || x.Headline ? String(x.headline ?? x.Headline) : undefined,
     }))
     .filter((x) => x.name.length > 0)
@@ -119,6 +118,11 @@ export async function fetchZhihuSnapshotFromCli(
     .map((x) => ({
       title: String(x.title ?? x.Title ?? '').trim(),
       summary: x.summary || x.Summary ? String(x.summary ?? x.Summary) : undefined,
+      favlists: Array.isArray(x.Favlists)
+        ? (x.Favlists as Array<Record<string, unknown>>)
+            .map((f) => String(f.Title ?? f.title ?? '').trim())
+            .filter((t) => t.length > 0)
+        : undefined,
     }))
     .filter((x) => x.title.length > 0)
 
@@ -257,11 +261,18 @@ export function buildEpistemicProfile(
   const total = inputCount + outputCount
   const inputRatio = total === 0 ? 0.8 : Number((inputCount / total).toFixed(2))
 
-  const dormantClusters = snapshot.favoriteLists.slice(0, 3).map((fl) => ({
-    theme: scrubText(fl.title).cleanText,
-    item_count: fl.count ?? 5,
-    sample_titles: snapshot.recentFavorites.slice(0, 2).map((r) => scrubText(r.title).cleanText),
-  }))
+  // 近期收藏带有 Favlists 归属信息时按收藏夹分组取样，避免所有簇复用同一批样本标题
+  const hasFavlistInfo = snapshot.recentFavorites.some((r) => r.favlists && r.favlists.length > 0)
+  const dormantClusters = snapshot.favoriteLists.slice(0, 3).map((fl, idx) => {
+    const matched = hasFavlistInfo
+      ? snapshot.recentFavorites.filter((r) => r.favlists?.includes(fl.title))
+      : snapshot.recentFavorites.slice(idx * 2, idx * 2 + 2)
+    return {
+      theme: scrubText(fl.title).cleanText,
+      item_count: fl.count ?? 5,
+      sample_titles: matched.slice(0, 2).map((r) => scrubText(r.title).cleanText),
+    }
+  })
 
   const openQuestions = snapshot.recommendedQuestions
     .slice(0, 3)
