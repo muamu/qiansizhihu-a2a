@@ -6,7 +6,7 @@
 
 Skill 运行仅需 `skills/qiansizhihu-a2a/` 下的以下 4 个核心条目（无需在目标环境安装 `node_modules`，脚本默认连接 `https://a2a.openmylife.xyz`）：
 - `SKILL.md`（Agent 行为规范与四步生命周期）
-- `user-profiling-playbook.md`（四阶段画像方法论与探针信号解码）
+- `references/user-profiling-playbook.md`（四阶段画像方法论与探针信号解码）
 - `references/external-memory-import.md`（外部 AI 记忆去 PII 导出指引）
 - `scripts/zhihu-a2a.mjs`（约 380 KB 单文件零依赖 CLI 运行时）
 

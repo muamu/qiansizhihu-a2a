@@ -340,7 +340,7 @@ export function buildEpistemicProfile(
 }
 
 /**
- * Decodes numbered probe feedback per `user-profiling-playbook.md`:
+ * Decodes numbered probe feedback per `references/user-profiling-playbook.md`:
  * - `seenIndices` ("看过了"): indicates TRUE POSITIVE + high information velocity (`fast`).
  * - `interestedIndices` ("有兴趣/没看过"): upgrades to active open_questions.
  * - `dismissedIndices` ("没兴趣"): records negative signal into `excluded_tags` / filters out.

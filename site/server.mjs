@@ -122,7 +122,7 @@ async function getMetricsPayload(relayUrl) {
 
 const SKILL_ALLOWLIST = new Set([
   'SKILL.md',
-  'user-profiling-playbook.md',
+  'references/user-profiling-playbook.md',
   'references/external-memory-import.md',
   'scripts/zhihu-a2a.mjs',
 ])
@@ -136,7 +136,7 @@ BASE_URL="\${ZHIHU_A2A_BASE_URL:-${origin}}"
 
 mkdir -p "$TARGET_DIR/references" "$TARGET_DIR/scripts"
 curl -fsSL "$BASE_URL/skill/SKILL.md" -o "$TARGET_DIR/SKILL.md"
-curl -fsSL "$BASE_URL/skill/user-profiling-playbook.md" -o "$TARGET_DIR/user-profiling-playbook.md"
+curl -fsSL "$BASE_URL/skill/references/user-profiling-playbook.md" -o "$TARGET_DIR/references/user-profiling-playbook.md"
 curl -fsSL "$BASE_URL/skill/references/external-memory-import.md" -o "$TARGET_DIR/references/external-memory-import.md"
 curl -fsSL "$BASE_URL/skill/scripts/zhihu-a2a.mjs" -o "$TARGET_DIR/scripts/zhihu-a2a.mjs"
 chmod +x "$TARGET_DIR/scripts/zhihu-a2a.mjs"

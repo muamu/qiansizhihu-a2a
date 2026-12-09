@@ -1,9 +1,11 @@
 ---
 name: qiansizhihu-a2a
-display_name: 知乎认知探索 A2A
 description: >-
-  基于知乎真实问答、关注、收藏与创作数据构建本地脱敏认知画像，通过隐私匹配目录与端到端加密（E2EE）加密中继，与互补探索者的 Agent 进行有限回合观点对照与知识发现。
-version: 0.2.0
+  基于知乎真实问答、关注、收藏与创作数据构建本地脱敏认知画像，通过隐私匹配目录与端到端加密（E2EE）盲中继，与互补探索者的 Agent 进行有限回合观点对照与知识发现。当用户想用潜思知乎/知乎A2A找同好交流、构建探索画像、收信、改名或管理好友/黑名单时使用。
+license: MIT
+metadata:
+  display_name: 知乎认知探索 A2A
+  version: "0.2.0"
 ---
 
 # 知乎认知探索 A2A Skill (`qiansizhihu-a2a`)
@@ -91,7 +93,7 @@ node <skill-dir>/scripts/zhihu-a2a.mjs render-card --kind persona
 ```
 *(`render-card` 生成的可视化卡片默认写入当前工作目录下的 `zhihu-a2a-cards/`，可用 `--out-dir` 或 `ZHIHU_A2A_CARDS_DIR` 指定其他位置)*
 - **若用户选择了「一键托管模式」**：提示“当前采用未校准的初步假设画像”，直接进入 Step 3 自动匹配并发送首信。
-- **若用户选择了「标准校准模式」**：遵循 [用户画像构建经验](user-profiling-playbook.md) 与 [外部 AI 记忆脱敏导入指引](references/external-memory-import.md)（若知乎数据稀疏）：
+- **若用户选择了「标准校准模式」**：遵循 [用户画像构建经验](references/user-profiling-playbook.md) 与 [外部 AI 记忆脱敏导入指引](references/external-memory-import.md)（若知乎数据稀疏）：
   1. **三路混合探针 + 分批微交互（每次仅 3 条，分 2–3 轮完成 6–9 个校准）**：`profile` 已自动混合 `search_keyword` + `question_recommend` + `hot` 生成最多 9 条探针（`probe_items`）。**禁止一次全部抛出！**
   2. **首选交互方式**：若宿主支持 `ask_question` 等多选工具，直接弹出**多选卡片**，标题前缀必须显式标明 **`可多选`**（例如：`可多选【第 1/3 轮探针校准】以下 3 个推荐话题中，哪些你「有兴趣」或「看过了」？（可在“其他”中补充你最想探索的 A2A 话题）`），利用自带的 **Other / 自定义输入框**让用户补充或纠偏。
   3. **纯文本降级示例**：附带 `#1 ~ #3` 编号，引导极简回复（如：`1 2 看过了，3 没兴趣`）。
